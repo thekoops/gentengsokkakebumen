@@ -399,6 +399,13 @@ footer {
 
         </div>
     </div>
+    <div class="produk">
+    <img src="image/12.jpeg">
+    <p>Genteng Kodok</p>
+    <p><strong>Rp 2.300</strong></p>
+    <button onclick="addToCart('Genteng Kodok', 2300)">Tambah</button>
+</div>
+
 
     <!-- Contact -->
     <div class="container" id="contact">
@@ -411,6 +418,50 @@ footer {
             </iframe>
         </div>
     </div>
+    <script>
+let cart = [];
+
+document.getElementById("cart-icon").onclick = toggleCart;
+
+function toggleCart() {
+    document.getElementById("cart-modal").style.display =
+        document.getElementById("cart-modal").style.display === "block"
+        ? "none" : "block";
+}
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    document.getElementById("cart-count").innerText = cart.length;
+    renderCart();
+}
+
+function renderCart() {
+    let items = document.getElementById("cart-items");
+    let total = 0;
+    items.innerHTML = "";
+
+    cart.forEach((item, i) => {
+        total += item.price;
+        items.innerHTML += `<p>${item.name} - Rp ${item.price.toLocaleString()}</p>`;
+    });
+
+    document.getElementById("cart-total").innerText = total.toLocaleString();
+}
+
+function checkoutWA() {
+    let message = "Halo, saya ingin memesan:%0A";
+    let total = 0;
+
+    cart.forEach(item => {
+        message += `- ${item.name} (Rp ${item.price.toLocaleString()})%0A`;
+        total += item.price;
+    });
+
+    message += `%0ATotal: Rp ${total.toLocaleString()}`;
+    window.open(`https://wa.me/6287725992486?text=${message}`, "_blank");
+}
+</script>
+
 
     <footer>
         &copy; 2025 Genteng Sokka Kebumen Berkah. All rights reserved.
@@ -418,6 +469,7 @@ footer {
 
 </body>
 </html>
+
 
 
 

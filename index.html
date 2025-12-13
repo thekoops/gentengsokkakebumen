@@ -175,9 +175,7 @@
 <body>
 
 <!-- CART -->
-<div id="cart-icon" onclick="toggleCart()">
-    🛒 <span id="cart-count">0</span>
-</div>
+<div id="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
 
 <div id="cart-modal">
     <div class="cart-box">
@@ -200,19 +198,81 @@
 <!-- HOME -->
 <div class="container" id="home">
     <h2>Biografi Toko</h2>
-    <img src="image/gs.jpeg" alt="Genteng Sokka">
+    <img src="image/gs.jpeg">
     <p><strong>Genteng Sokka Kebumen Berkah</strong></p>
     <a class="button" href="https://wa.me/6287725992486">Hubungi WhatsApp</a>
 </div>
 
-<!-- PRODUK -->
-<div class="container" id="produk">
-    <h2>Produk Genteng</h2>
+<div class="produk">
+    <img src="image/plentong bulat.jpeg" alt="Plentong Bulat">
+    <p>Plentong Bulat Natural</p>
+    <p>Genteng plentong bulat dengan berbagai pilihan warna</p>
+    <p><strong>Rp 1.600 / biji</strong></p>
 
-    <div class="produk-container">
-        <!-- Produk-produk tetap, hanya dirapikan indentasinya -->
-    </div>
+    <button onclick="addToCart('Genteng plentong bulat natural', 1600)">
+        Tambah
+    </button>
+    <button onclick="removeByName('Genteng plentong bulat natural')">
+        Hapus
+    </button>
 </div>
+
+<div class="produk">
+    <img src="image/wuwung bulat.jpeg" alt="Wuwung Bulat">
+    <p>Wuwung Bulat</p>
+    <p>Wuwung bulat untuk atap lebih elegan</p>
+    <p><strong>Rp 5.600 / biji</strong></p>
+
+    <button onclick="addToCart('Genteng wuwung bulat', 5600)">
+        Tambah
+    </button>
+    <button onclick="removeByName('Genteng wuwung bulat')">
+        Hapus
+    </button>
+</div>
+
+<div class="produk">
+    <img src="image/wuwung lancip.jpeg" alt="Wuwung Lancip">
+    <p>Wuwung Lancip</p>
+    <p>Wuwung lancip tahan cuaca ekstrem</p>
+    <p><strong>Rp 5.600 / biji</strong></p>
+
+    <button onclick="addToCart('Genteng wuwung lancip', 5600)">
+        Tambah
+    </button>
+    <button onclick="removeByName('Genteng wuwung lancip')">
+        Hapus
+    </button>
+</div>
+
+<div class="produk">
+    <img src="image/wuwung papak.jpeg" alt="Wuwung Papak">
+    <p>Wuwung Papak</p>
+    <p>Wuwung papak desain modern</p>
+    <p><strong>Rp 5.500 / biji</strong></p>
+
+    <button onclick="addToCart('Genteng wuwung papak', 5500)">
+        Tambah
+    </button>
+    <button onclick="removeByName('Genteng wuwung papak')">
+        Hapus
+    </button>
+</div>
+
+<div class="produk">
+    <img src="image/morando glazur jatiwangi.jpeg" alt="Morando Glazur">
+    <p>Genteng Morando Glazur Jatiwangi</p>
+    <p>Genteng super awet dan kuat</p>
+    <p><strong>Rp 5.900 / biji</strong></p>
+
+    <button onclick="addToCart('Genteng Morando glazur jatiwangi', 5900)">
+        Tambah
+    </button>
+    <button onclick="removeByName('Genteng Morando glazur jatiwangi')">
+        Hapus
+    </button>
+</div>
+
 
 <!-- CONTACT -->
 <div class="container" id="contact">
@@ -223,77 +283,59 @@
 <footer>
     &copy; 2025 Genteng Sokka Kebumen Berkah
 </footer>
+ <script>
+let cart = [];
 
-<script>
-    let cart = [];
+function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCart();
+}
 
-    function toggleCart() {
-        const modal = document.getElementById("cart-modal");
-        modal.style.display = modal.style.display === "block" ? "none" : "block";
-    }
-
-    function addToCart(name, price) {
-        cart.push({ name, price });
-        document.getElementById("cart-count").innerText = cart.length;
-        renderCart();
-    }
-
-    function removeItem(index) {
+function removeByName(name) {
+    const index = cart.findIndex(item => item.name === name);
+    if (index !== -1) {
         cart.splice(index, 1);
-        document.getElementById("cart-count").innerText = cart.length;
-        renderCart();
+        updateCart();
     }
+}
 
-    function renderCart() {
-        const items = document.getElementById("cart-items");
-        let total = 0;
-        items.innerHTML = "";
+function updateCart() {
+    const items = document.getElementById("cart-items");
+    const count = document.getElementById("cart-count");
+    const totalEl = document.getElementById("cart-total");
 
-        cart.forEach((item, index) => {
-            total += item.price;
-            items.innerHTML += `
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                    <span>${item.name} - Rp ${item.price.toLocaleString()}</span>
-                    <button onclick="removeItem(${index})"
-                        style="background:red;color:white;border:none;padding:4px 8px;border-radius:6px;cursor:pointer">
-                        ✕
-                    </button>
-                </div>
-            `;
-        });
+    items.innerHTML = "";
+    let total = 0;
 
-        document.getElementById("cart-total").innerText = total.toLocaleString();
-    }
+    cart.forEach((item, index) => {
+        total += item.price;
+        items.innerHTML += `
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                <span>${item.name}</span>
+                <span>Rp ${item.price.toLocaleString()}</span>
+            </div>
+        `;
+    });
 
-    function checkoutWA() {
-        let text = "Halo, saya ingin memesan:%0A";
-        let total = 0;
-
-        cart.forEach(item => {
-            text += `- ${item.name} (Rp ${item.price.toLocaleString()})%0A`;
-            total += item.price;
-        });
-
-        text += `%0ATotal: Rp ${total.toLocaleString()}`;
-        window.open(`https://wa.me/6287725992486?text=${text}`);
-    }
+    count.innerText = cart.length;
+    totalEl.innerText = total.toLocaleString();
+}
 </script>
 
-<!-- MAP -->
-<div id="map">
-    <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.2779733560336!2d109.652345!3d-7.678678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7ac916f5686a9d%3A0x8bc7f34101ca9a50!2sGenteng%20Sokka%20Kebumen%20Berkah!5e0!3m2!1sid!2sid!4v1700000000000"
-        width="100%"
-        height="400"
-        style="border:0;"
-        loading="lazy"
-        allowfullscreen>
-    </iframe>
-</div>
+    <div id="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.2779733560336!2d109.652345!3d-7.678678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7ac916f5686a9d%3A0x8bc7f34101ca9a50!2sGenteng%20Sokka%20Kebumen%20Berkah!5e0!3m2!1sid!2sid!4v1700000000000"
+                    width="100%" height="100%" style="border:0;" loading="lazy" allowfullscreen="">
+            </iframe>
+        </div>
+    </div>
 
-<footer>
-    &copy; 2025 Genteng Sokka Kebumen Berkah. All rights reserved.
-</footer>
+    <footer>
+        &copy; 2025 Genteng Sokka Kebumen Berkah. All rights reserved.
+    </footer>
+
 
 </body>
 </html>
+
+
+

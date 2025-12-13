@@ -305,11 +305,7 @@ function renderCart() {
         items.innerHTML += `
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
                 <span>${item.name} - Rp ${item.price.toLocaleString()}</span>
-                <button onclick="removeItem(${index})"
-                    style="background:red;color:white;border:none;
-                           padding:4px 8px;border-radius:6px;cursor:pointer">
-                    ✕
-                </button>
+                <button onclick="removeItem(${index})">✕</button>
             </div>
         `;
     });
@@ -385,6 +381,7 @@ function checkoutWA() {
 
 </body>
 </html>
+
 
 
 
